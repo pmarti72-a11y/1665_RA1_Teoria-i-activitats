@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Preparació RA1 - Digitalització • App d'estudi</title>
+  <style>
+    :root{
+      --accent:#0097a7;
+      --bg:#f6fbfb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --text:#0f1724;
+    }
+    :root.dark{
+      --bg:#071018;
+      --card:#08202a;
+      --text:#e6f6f8;
+      --muted:#9ca3af;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg),#eef7f8);
+      color:var(--text);
+      transition:background 0.3s, color 0.3s;
+      min-height:100vh;
+    }
+    .dark body{background:linear-gradient(180deg,var(--bg),#0a1520)}
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:18px 20px;background:rgba(255,255,255,0.6);
+      backdrop-filter:blur(6px);position:sticky;top:0;
+      border-bottom:1px solid rgba(15,23,36,0.05);z-index:100;
+    }
+    .dark header{background:rgba(8,32,42,0.8)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#26c6da);
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:700;font-size:18px;
+    }
+    .title{font-size:18px;font-weight:600}
+    .subtitle{font-size:12px;color:var(--muted);margin-top:2px}
+
+    .container{
+      display:grid;grid-template-columns:280px 1fr;gap:20px;
+      padding:22px;max-width:1400px;margin:18px auto;
+    }
+    nav{
+      background:var(--card);padding:14px;border-radius:12px;
+      box-shadow:0 6px 18px rgba(2,6,23,0.06);height:fit-content;
+      position:sticky;top:100px;
+    }
+    nav h3{margin:12px 0;font-size:16px}
+    nav hr{border:none;border-top:1px solid rgba(0,0,0,0.1);margin:16px 0}
+    .dark nav hr{border-top:1px solid rgba(255,255,255,0.1)}
+    .nav-item{
+      display:flex;gap:10px;align-items:center;padding:10px;
+      border-radius:8px;cursor:pointer;transition:background 0.2s;
+      font-size:14px;
+    }
+    .nav-item:hover{background:linear-gradient(90deg,rgba(2,6,23,0.04),transparent)}
+    .dark .nav-item:hover{background:linear-gradient(90deg,rgba(255,255,255,0.05),transparent)}
+    .nav-item.active{
+      background:linear-gradient(90deg,rgba(0,151,167,0.12),transparent);
+      border-left:3px solid var(--accent);font-weight:600;padding-left:7px;
+    }
+
+    main{min-height:60vh}
+    .card{
+      background:var(--card);padding:28px;border-radius:12px;
+      box-shadow:0 8px 32px rgba(2,6,23,0.04);margin-bottom:16px;
+    }
+    .dark .card{box-shadow:0 8px 32px rgba(0,0,0,0.3)}
+    .card h2{margin-bottom:20px;font-size:28px;color:var(--accent)}
+    .card h3{margin-top:28px;margin-bottom:14px;font-size:22px;color:var(--accent)}
+    .card h4{margin-top:16px;margin-bottom:10px;font-size:18px}
+    .card ul{margin-left:20px;line-height:1.9;margin-top:8px}
+    .card p{line-height:1.7;margin-bottom:12px}
+    .card li{margin-bottom:6px}
+
+    .info-box{
+      padding:16px;border-radius:10px;margin-bottom:16px;
+      border-left:4px solid var(--accent);
+    }
+    .info-box.primary{background:rgba(0,151,167,0.08)}
+    .info-box.secondary{background:rgba(38,198,218,0.08);border-color:#26c6da}
+    .info-box.highlight{
+      background:linear-gradient(135deg,rgba(0,151,167,0.12),rgba(38,198,218,0.08));
+      border:2px solid var(--accent);
+    }
+
+    .two-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+    .three-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
+
+    .flash{
+      min-height:280px;display:flex;align-items:center;justify-content:center;
+      font-size:19px;font-weight:500;border:2px dashed var(--accent);
+      border-radius:12px;padding:30px;text-align:center;cursor:pointer;
+      transition:transform 0.2s;line-height:1.6;
+    }
+    .flash:hover{transform:scale(1.02)}
+    .flashcard-inner{width:100%;height:100%}
+    .controls{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
+    button{
+      background:var(--accent);color:white;border:0;padding:11px 18px;
+      border-radius:8px;cursor:pointer;font-weight:600;
+      transition:opacity 0.2s, transform 0.1s;font-size:14px;
+    }
+    button:hover:not(:disabled){opacity:0.9;transform:translateY(-1px)}
+    button:active:not(:disabled){transform:translateY(0)}
+    button:disabled{opacity:0.5;cursor:not-allowed}
+    .btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
+    .quiz-card{
+      margin-bottom:24px;padding:18px;border:1px solid rgba(0,0,0,0.1);
+      border-radius:10px;
+    }
+    .dark .quiz-card{border-color:rgba(255,255,255,0.1)}
+    .options{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+    .option{
+      padding:13px;border-radius:8px;border:1px solid #e6eef0;
+      background:#fcfeff;cursor:pointer;transition:all 0.2s;font-size:15px;
+    }
+    .dark .option{background:#0a2835;border-color:#1a3a4a}
+    .option:hover{border-color:var(--accent);transform:translateX(4px)}
+    .option.selected{
+      border-color:var(--accent);box-shadow:0 6px 18px rgba(0,151,167,0.2);
+      background:rgba(0,151,167,0.1);font-weight:600;
+    }
+    .option.correct{border-color:#10b981;background:rgba(16,185,129,0.1)}
+    .option.incorrect{border-color:#ef4444;background:rgba(239,68,68,0.1)}
+
+    .hidden{display:none !important}
+
+    @media (max-width:1000px){
+      .container{grid-template-columns:1fr;padding:12px}
+      .two-cols, .three-cols{grid-template-columns:1fr}
+      nav{position:static;height:auto}
+      header{flex-direction:column;gap:12px;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">DT</div>
+      <div>
+        <div class="title">Preparació RA1 — Digitalització</div>
+        <div class="subtitle">Tecnologies IT i OT • Transformació digital • Impacte empresarial</div>
+      </div>
+    </div>
+    <div>
+      <button id="darkToggle" class="btn-ghost">🌙 Mode fosc</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav>
+      <h3>Contingut Digitalització</h3>
+      <div id="toc">
+        <div class="nav-item active" data-target="resum">📋 Resum i conceptes</div>
+        <div class="nav-item" data-target="flashcards">🎴 Flashcards</div>
+        <div class="nav-item" data-target="quiz">✅ Qüestionari</div>
+      </div>
+      <hr>
+      <h3>Controls</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+        <button id="startStudy">⏱ Inicia sessió - 25 min</button>
+        <button id="markDone" class="btn-ghost">✓ Marca com a vista</button>
+      </div>
+    </nav>
+
+    <main>
+      <section id="resum" class="card">
+        <h2>📖 Resum complet: Digitalització a les empreses</h2>
+        
+        <div class="info-box highlight">
+          <p style="font-size:15px;margin-bottom:8px"><strong>Definició de Digitalització:</strong></p>
+          <p style="font-size:14px">Procés de transformar la informació analògica (paraules, imatges o dades numèriques) en formats digitals, utilitzant la tecnologia per realitzar de forma electrònica o digital les tasques que abans es feien en paper i de manera manual.</p>
+        </div>
+
+        <h3>💡 Per a què es digitalitzen les empreses?</h3>
+        
+        <div class="info-box primary">
+          <h4 style="margin-top:0">Avantatges de la digitalització:</h4>
+          <ul style="font-size:14px">
+            <li><strong>Incrementa l'eficiència operativa:</strong> Fer més coses, més ràpid i amb menys errors</li>
+            <li><strong>Comunicació immediata amb clients:</strong> Contacte constant i resposta instantània</li>
+            <li><strong>Sostenibilitat:</strong> Reducció de l'impacte ambiental i menor consum de recursos naturals</li>
+            <li><strong>Millora la satisfacció del client:</strong> Experiència més personalitzada i còmoda</li>
+            <li><strong>Facilita el treball dels empleats:</strong> Accés instantani a la informació des de qualsevol lloc</li>
+          </ul>
+        </div>
+
+        <h3>🔧 Com es digitalitza una empresa?</h3>
+        
+        <div class="three-cols">
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">📄 Documents digitals</h4>
+            <p style="font-size:13px">Migració de documents en paper a formats electrònics emmagatzemats al núvol</p>
+          </div>
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">⚙️ Processos automatitzats</h4>
+            <p style="font-size:13px">Ús de programari i sistemes per automatitzar tasques repetitives</p>
+          </div>
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">💬 Comunicació electrònica</h4>
+            <p style="font-size:13px">Email, xats (WhatsApp), SMS en lloc de correu postal</p>
+          </div>
+        </div>
+
+        <div class="three-cols">
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">☁️ Emmagatzematge al núvol</h4>
+            <p style="font-size:13px">Informació en servidors en línia accessible des de qualsevol lloc</p>
+          </div>
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">🛒 Comerç electrònic</h4>
+            <p style="font-size:13px">Compravenda a través de plataformes digitals</p>
+          </div>
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">📊 Anàlisi de dades</h4>
+            <p style="font-size:13px">Recopilació i processament de grans quantitats de dades</p>
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">🌐 Internet de les coses (IoT)</h4>
+            <p style="font-size:13px">Connexió d'objectes quotidians a Internet (neveres, sensors, rellotges intel·ligents)</p>
+          </div>
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">🥽 Realitat virtual i augmentada</h4>
+            <p style="font-size:13px">Experiències digitals que barregen món real amb elements virtuals</p>
+          </div>
+        </div>
+
+        <h3>🏢 Com canvia la tecnologia digital les empreses?</h3>
+        
+        <div class="info-box highlight">
+          <p style="font-size:14px;margin-bottom:10px">La implantació de la tecnologia digital requereix una <strong>planificació acurada</strong> i una <strong>transformació cultural</strong>. La tecnologia és l'eina, però el canvi real passa a les persones i en l'estratègia de l'empresa.</p>
+          <p style="font-size:13px;font-style:italic">Exemple: Com posar-se en forma - no n'hi ha prou amb comprar vambes noves (eines), necessites un pla d'entrenament (estratègia) i canviar hàbits (transformació cultural).</p>
+        </div>
+
+        <h4>📊 5 Impactes principals de la tecnologia:</h4>
+
+        <div style="margin-top:16px">
+          <div class="info-box primary">
+            <h4 style="margin:0 0 10px 0">1️⃣ Impacte en els recursos humans</h4>
+            <p style="font-size:14px;margin-bottom:8px">L'<strong>automatització</strong> i la <strong>robotització</strong> canvien el mercat laboral:</p>
+            <ul style="font-size:13px;margin-left:18px">
+              <li>Substitució de feines manuals i repetitives per màquines o programari</li>
+              <li>Creació de noves professions per gestionar, programar i reparar tecnologia</li>
+              <li><em>Exemple:</em> Robots solden i pinten cotxes; xatbots responen preguntes freqüents</li>
+            </ul>
+          </div>
+
+          <div class="info-box primary">
+            <h4 style="margin:0 0 10px 0">2️⃣ Impacte en la forma de treballar</h4>
+            <p style="font-size:14px;margin-bottom:8px">Les tasques mecàniques s'automatitzen, alliberant temps per a:</p>
+            <ul style="font-size:13px;margin-left:18px">
+              <li>Creativitat, pensament crític i estratègia</li>
+              <li><em>Exemple:</em> Comptable que abans introduïa factures manualment ara té temps per analitzar dades financeres</li>
+            </ul>
+          </div>
+
+          <div class="info-box primary">
+            <h4 style="margin:0 0 10px 0">3️⃣ Impacte en la comunicació</h4>
+            <p style="font-size:14px;margin-bottom:8px">Les eines digitals trenquen barreres d'espai i temps:</p>
+            <ul style="font-size:13px;margin-left:18px">
+              <li>Col·laboració àgil i flexible entre equips de diferents països</li>
+              <li>Videoconferències (Zoom, Teams) i missatgeria instantània</li>
+              <li>Facilita el teletreball i accelera la presa de decisions</li>
+            </ul>
+          </div>
+
+          <div class="info-box primary">
+            <h4 style="margin:0 0 10px 0">4️⃣ Impacte en l'estructura i cultura</h4>
+            <p style="font-size:14px;margin-bottom:8px">La nova tecnologia afecta directament la cultura de l'empresa:</p>
+            <ul style="font-size:13px;margin-left:18px">
+              <li><strong>Resistència al canvi:</strong> Por a no saber utilitzar noves eines</li>
+              <li>Necessitat de bona formació per augmentar la satisfacció laboral</li>
+              <li>Impacte en el benestar i satisfacció dels treballadors</li>
+            </ul>
+          </div>
+
+          <div class="info-box primary">
+            <h4 style="margin:0 0 10px 0">5️⃣ Impacte en el màrqueting</h4>
+            <p style="font-size:14px;margin-bottom:8px">Canvi complet en la relació empresa-client:</p>
+            <ul style="font-size:13px;margin-left:18px">
+              <li>Coneixement millor que mai de necessitats i preferències dels clients</li>
+              <li>Anàlisi de dades de comportament per personalitzar ofertes</li>
+              <li><em>Exemple:</em> Netflix i Amazon recomanen productes basant-se en cerques i compres anteriors</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>🖥️ Tecnologies IT i OT</h3>
+
+        <div class="info-box highlight">
+          <p style="font-size:14px">Es diferencien dos grans grups de tecnologies:</p>
+        </div>
+
+        <div class="two-cols">
+          <div class="info-box primary">
+            <h4 style="margin:0 0 10px 0">🧠 Tecnologies de la informació (IT)</h4>
+            <p style="font-size:14px;margin-bottom:8px"><strong>El cervell de l'empresa</strong> - Processen i gestionen dades</p>
+            <p style="font-size:13px;margin-bottom:8px">Engloba tot el maquinari, programari i xarxes per gestionar el cicle de vida de les dades: creació, processament, emmagatzematge, transmissió i seguretat.</p>
+            <p style="font-size:13px;font-weight:600;margin-bottom:4px">Exemples:</p>
+            <ul style="font-size:13px;margin-left:18px">
+              <li>Programa de facturació</li>
+              <li>Correu electrònic, Teams</li>
+              <li>Antivirus, router</li>
+            </ul>
+            <p style="font-size:13px;font-weight:600;margin-top:8px">Funció: Pensar, organitzar, emmagatzemar i protegir informació</p>
+          </div>
+
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 10px 0">🦾 Tecnologies de l'operació (OT)</h4>
+            <p style="font-size:14px;margin-bottom:8px"><strong>Les mans o músculs</strong> - Fan coses al món real de manera automàtica</p>
+            <p style="font-size:13px;margin-bottom:8px">Se centren en l'automatització d'operacions físiques.</p>
+            <p style="font-size:13px;font-weight:600;margin-bottom:4px">Exemples:</p>
+            <ul style="font-size:13px;margin-left:18px">
+              <li>Braç d'un robot en una fàbrica</li>
+              <li>Vehicle de conducció autònoma</li>
+              <li>Sistema que regula temperatura d'edifici</li>
+              <li>Càmeres que segueixen moviment</li>
+              <li>Control d'accés amb targeta</li>
+            </ul>
+            <p style="font-size:13px;font-weight:600;margin-top:8px">Funció: Actuar i automatitzar tasques físiques</p>
+          </div>
+        </div>
+
+        <h3>🏢 Nous departaments en empreses IT</h3>
+
+        <div class="info-box highlight">
+          <p style="font-size:14px">Des de la generalització de les tecnologies digitals, ha estat necessari crear nous departaments especialitzats:</p>
+        </div>
+
+        <div style="margin-top:16px">
+          <div class="info-box primary" style="margin-bottom:12px">
+            <h4 style="margin:0 0 8px 0">💻 Tecnologia de la Informació (TI)</h4>
+            <p style="font-size:13px">Construcció i manteniment de tota la infraestructura tecnològica. Agrupa administradors de sistemes, especialistes en seguretat cibernètica i tècnics de suport. S'asseguren que ordinadors funcionin, xarxa sigui ràpida i segura, i servidors no fallin.</p>
+          </div>
+
+          <div class="info-box primary" style="margin-bottom:12px">
+            <h4 style="margin:0 0 8px 0">⚙️ Desenvolupament de Programari</h4>
+            <p style="font-size:13px">Creació d'eines digitals a mida. Programen pàgines web, aplicacions mòbils per clients o programes interns de gestió.</p>
+          </div>
+
+          <div class="info-box primary" style="margin-bottom:12px">
+            <h4 style="margin:0 0 8px 0">📊 Gestió de Dades</h4>
+            <p style="font-size:13px">Recopilació, emmagatzematge i gestió de la informació. Converteixen números i dades en respostes a preguntes importants sobre productes i clients.</p>
+          </div>
+
+          <div class="info-box primary" style="margin-bottom:12px">
+            <h4 style="margin:0 0 8px 0">🔒 Seguretat de la Informació</h4>
+            <p style="font-size:13px">Protecció de dades i sistemes contra amenaces cibernètiques. Instal·len antivirus i tallafocs, fan formacions sobre correus perillosos i actuen en incidents de seguretat.</p>
+          </div>
+
+          <div class="info-box primary" style="margin-bottom:12px">
+            <h4 style="margin:0 0 8px 0">🌐 Desenvolupament Web i Multimèdia</h4>
+            <p style="font-size:13px">Creació i manteniment del lloc web i continguts digitals (xarxes socials). Asseguren presència online atractiva i funcional.</p>
+          </div>
+
+          <div class="info-box primary" style="margin-bottom:12px">
+            <h4 style="margin:0 0 8px 0">🛠️ Suport Tècnic</h4>
+            <p style="font-size:13px">Ajuda als empleats amb problemes tecnològics (impressora, ordinador lent, programes). Resolen problemes de hardware i programari.</p>
+          </div>
+
+          <div class="info-box primary">
+            <h4 style="margin:0 0 8px 0">🚀 Innovació i Estratègia Digital</h4>
+            <p style="font-size:13px">Investiguen noves tecnologies (IA, RV) i pensen com l'empresa podria aprofitar-les per millorar o crear nous serveis.</p>
+          </div>
+        </div>
+
+        <h3>🔗 Convergència IT-OT</h3>
+
+        <div class="info-box highlight">
+          <p style="font-size:14px;margin-bottom:10px">Els entorns IT i OT han funcionat històricament de manera separada, però és essencial que funcionin <strong>connectats i coordinats</strong> per millorar la presa de decisions i optimitzar l'eficiència.</p>
+        </div>
+
+        <h4>Avantatges de la convergència IT-OT:</h4>
+        <div class="two-cols">
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">⚡ Més eficiència</h4>
+            <p style="font-size:13px">Màquines i sistemes comparteixen informació contínuament, detectant problemes ràpidament</p>
+          </div>
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">🎯 Millor presa de decisions</h4>
+            <p style="font-size:13px">Informació en temps real de producció i gestió per organitzar-se millor</p>
+          </div>
+        </div>
+        <div class="two-cols">
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">💰 Reducció de costos</h4>
+            <p style="font-size:13px">Anticipació d'avaries i programació de reparacions abans de parades imprevistes</p>
+          </div>
+          <div class="info-box secondary">
+            <h4 style="margin:0 0 8px 0">🔄 Més flexibilitat</h4>
+            <p style="font-size:13px">Resposta ràpida a comandes urgents, canvis en qualitats o personalitzacions</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="flashcards" class="card hidden">
+        <h2>🎴 Flashcards de Digitalització</h2>
+        <p style="margin-bottom:20px">Clica la targeta per veure la resposta</p>
+        
+        <div class="flash" id="flashcard">
+          <div class="flashcard-inner" id="flashcardContent">Clica "Següent" per començar</div>
+        </div>
+        
+        <div class="controls">
+          <button id="prevCard">⬅️ Anterior</button>
+          <button id="nextCard">Següent ➡️</button>
+          <button id="shuffleCards" class="btn-ghost">🔀 Aleatori</button>
+          <span style="margin-left:10px;color:var(--muted)" id="cardCounter">0/0</span>
+        </div>
+      </section>
+
+      <section id="quiz" class="card hidden">
+        <h2>✅ Qüestionari d'avaluació</h2>
+        <p style="margin-bottom:20px">Respon les següents preguntes per avaluar els teus coneixements</p>
+        
+        <div id="quizContainer"></div>
+        
+        <div class="controls">
+          <button id="checkAnswers">Corregir respostes</button>
+          <button id="resetQuiz" class="btn-ghost">🔄 Reiniciar</button>
+          <span style="margin-left:10px;font-weight:600" id="quizScore"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    const flashcards = [
+      {q: "Què és la digitalització?", a: "Procés de transformar la informació analògica en formats digitals, utilitzant la tecnologia per realitzar de forma electrònica les tasques que abans es feien en paper i manualment."},
+      {q: "Quins són els 5 avantatges principals de digitalitzar una empresa?", a: "1) Incrementa l'eficiència operativa, 2) Comunicació immediata amb clients, 3) Sostenibilitat i reducció impacte ambiental, 4) Millora satisfacció del client, 5) Facilita el treball dels empleats."},
+      {q: "Què són les tecnologies IT?", a: "Tecnologies de la Informació - el 'cervell' de l'empresa. S'encarreguen de processar i gestionar dades. Inclouen maquinari, programari i xarxes per gestionar el cicle de vida de les dades."},
+      {q: "Què són les tecnologies OT?", a: "Tecnologies de l'Operació - les 'mans o músculs'. S'encarreguen de fer coses al món real de manera automàtica, centrant-se en l'automatització d'operacions físiques."},
+      {q: "Exemples de tecnologies IT?", a: "Programa de facturació, correu electrònic, Teams, antivirus, router."},
+      {q: "Exemples de tecnologies OT?", a: "Braç d'un robot de fàbrica, vehicle autònom, sistema de regulació de temperatura, càmeres amb seguiment de moviment, control d'accés amb targeta."},
+      {q: "Quins són els 5 impactes principals de la tecnologia a les empreses?", a: "1) Impacte en recursos humans, 2) Impacte en la forma de treballar, 3) Impacte en la comunicació, 4) Impacte en l'estructura i cultura, 5) Impacte en el màrqueting."},
+      {q: "Què és la convergència IT-OT?", a: "És la integració i coordinació dels entorns IT i OT que històricament funcionaven separats, per millorar la presa de decisions i optimitzar l'eficiència de l'empresa."},
+      {q: "Quins són els avantatges de la convergència IT-OT?", a: "Més eficiència (detecció ràpida de problemes), millora de la presa de decisions (informació en temps real), reducció de costos (anticipació d'avaries), més flexibilitat (resposta ràpida a canvis)."},
+      {q: "Quin és el departament de Tecnologia de la Informació (TI)?", a: "Departament que construeix i manté tota la infraestructura tecnològica de l'empresa. Inclou administradors de sistemes, especialistes en seguretat i tècnics de suport."},
+      {q: "Què fa el departament de Desenvolupament de Programari?", a: "Crea eines digitals a mida que l'empresa necessita: pàgines web, aplicacions mòbils per clients o programes interns de gestió."},
+      {q: "Quina és la funció del departament de Gestió de Dades?", a: "Recopila, emmagatzema i gestiona la informació de l'empresa. Converteix dades en respostes a preguntes importants sobre productes i clients."},
+      {q: "Què fa el departament de Seguretat de la Informació?", a: "Protegeix les dades i sistemes contra amenaces cibernètiques. Instal·la antivirus i tallafocs, forma empleats sobre correus perillosos i actua en incidents."},
+      {q: "Exemples de com es digitalitza una empresa?", a: "Documents digitals al núvol, processos automatitzats, comunicació electrònica (email, WhatsApp), emmagatzematge al núvol, comerç electrònic, anàlisi de dades, IoT, realitat virtual/augmentada."},
+      {q: "Com afecta la tecnologia als recursos humans?", a: "L'automatització i robotització substitueixen feines manuals i repetitives, però també creen noves professions per gestionar, programar i reparar la tecnologia."},
+      {q: "Com canvia la tecnologia la forma de treballar?", a: "Les tasques mecàniques s'automatitzen, alliberant temps per a creativitat, pensament crític i estratègia. Exemple: comptable que ara analitza dades en lloc d'introduir factures."},
+      {q: "Què requereix la implantació de tecnologia digital?", a: "No només adoptar noves eines, sinó integrar-les estratègicament amb planificació acurada i transformació cultural. La tecnologia és l'eina, el canvi real passa a les persones i estratègia."}
+    ];
+
+    const quizData = [
+      {
+        q: "Què és la digitalització a les empreses?",
+        options: [
+          "Només comprar ordinadors nous",
+          "Transformar informació analògica en formats digitals utilitzant tecnologia",
+          "Contractar més programadors",
+          "Crear una pàgina web"
+        ],
+        correct: 1
+      },
+      {
+        q: "Quin d'aquests NO és un avantatge de la digitalització?",
+        options: [
+          "Incrementa l'eficiència operativa",
+          "Augmenta sempre els costos",
+          "Comunicació immediata amb clients",
+          "Millora la sostenibilitat"
+        ],
+        correct: 1
+      },
+      {
+        q: "Les tecnologies IT s'encarreguen de:",
+        options: [
+          "Automatitzar tasques físiques",
+          "Processar i gestionar dades",
+          "Fabricar productes",
+          "Transportar mercaderies"
+        ],
+        correct: 1
+      },
+      {
+        q: "Quin d'aquests és un exemple de tecnologia OT?",
+        options: [
+          "Correu electrònic",
+          "Programa de facturació",
+          "Braç robòtic d'una fàbrica",
+          "Antivirus"
+        ],
+        correct: 2
+      },
+      {
+        q: "La convergència IT-OT significa:",
+        options: [
+          "Eliminar les tecnologies IT",
+          "Substituir OT per IT",
+          "Integrar i coordinar ambdós entorns per millorar l'eficiència",
+          "Separar completament els dos tipus de tecnologies"
+        ],
+        correct: 2
+      },
+      {
+        q: "Quin departament s'encarrega de protegir les dades contra amenaces cibernètiques?",
+        options: [
+          "Desenvolupament Web",
+          "Gestió de Dades",
+          "Seguretat de la Informació",
+          "Suport Tècnic"
+        ],
+        correct: 2
+      },
+      {
+        q: "Com afecta la tecnologia als recursos humans?",
+        options: [
+          "Només elimina llocs de treball",
+          "No té cap impacte",
+          "Substitueix feines repetitives però crea noves professions tecnològiques",
+          "Fa que tothom hagi de programar"
+        ],
+        correct: 2
+      },
+      {
+        q: "Què requereix la implantació exitosa de tecnologia digital?",
+        options: [
+          "Només comprar les eines més cares",
+          "Planificació estratègica i transformació cultural",
+          "Només contractar més treballadors",
+          "Eliminar tots els processos tradicionals immediatament"
+        ],
+        correct: 1
+      },
+      {
+        q: "El departament d'Innovació i Estratègia Digital:",
+        options: [
+          "Repara ordinadors",
+          "Només fa pàgines web",
+          "Investiga noves tecnologies (IA, RV) i com aprofitar-les",
+          "Gestiona les xarxes socials"
+        ],
+        correct: 2
+      },
+      {
+        q: "Un avantatge de la convergència IT-OT és:",
+        options: [
+          "Augmentar els costos de manteniment",
+          "Anticipar avaries i reduir parades imprevistes",
+          "Eliminar la necessitat de treballadors",
+          "Complicar els processos"
+        ],
+        correct: 1
+      }
+    ];
+
+    let currentCard = 0;
+    let showingAnswer = false;
+    let userAnswers = [];
+
+    // Dark mode
+    const darkToggle = document.getElementById('darkToggle');
+    const root = document.documentElement;
+    
+    darkToggle.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      darkToggle.textContent = root.classList.contains('dark') ? '☀️ Mode clar' : '🌙 Mode fosc';
+    });
+
+    // Navigation
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        
+        document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+        document.getElementById(item.dataset.target).classList.remove('hidden');
+      });
+    });
+
+    // Flashcards
+    function displayCard() {
+      const card = flashcards[currentCard];
+      const content = document.getElementById('flashcardContent');
+      
+      if (showingAnswer) {
+        content.innerHTML = `<div><strong style="color:var(--accent)">Resposta:</strong><br><br>${card.a}</div>`;
+      } else {
+        content.innerHTML = `<div><strong style="color:var(--accent)">Pregunta:</strong><br><br>${card.q}</div>`;
+      }
+      
+      document.getElementById('cardCounter').textContent = `${currentCard + 1}/${flashcards.length}`;
+    }
+
+    document.getElementById('flashcard').addEventListener('click', () => {
+      showingAnswer = !showingAnswer;
+      displayCard();
+    });
+
+    document.getElementById('nextCard').addEventListener('click', () => {
+      currentCard = (currentCard + 1) % flashcards.length;
+      showingAnswer = false;
+      displayCard();
+    });
+
+    document.getElementById('prevCard').addEventListener('click', () => {
+      currentCard = currentCard === 0 ? flashcards.length - 1 : currentCard - 1;
+      showingAnswer = false;
+      displayCard();
+    });
+
+    document.getElementById('shuffleCards').addEventListener('click', () => {
+      for (let i = flashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+      }
+      currentCard = 0;
+      showingAnswer = false;
+      displayCard();
+    });
+
+    // Quiz
+    function loadQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      userAnswers = new Array(quizData.length).fill(null);
+      
+      quizData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+        card.innerHTML = `
+          <h4 style="margin-bottom:12px">${idx + 1}. ${item.q}</h4>
+          <div class="options">
+            ${item.options.map((opt, i) => `
+              <div class="option" data-question="${idx}" data-answer="${i}">
+                ${opt}
+              </div>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      
+      document.querySelectorAll('.option').forEach(opt => {
+        opt.addEventListener('click', function() {
+          const q = parseInt(this.dataset.question);
+          const a = parseInt(this.dataset.answer);
+          
+          document.querySelectorAll(`.option[data-question="${q}"]`).forEach(o => {
+            o.classList.remove('selected');
+          });
+          
+          this.classList.add('selected');
+          userAnswers[q] = a;
+        });
+      });
+    }
+
+    document.getElementById('checkAnswers').addEventListener('click', () => {
+      let correct = 0;
+      
+      quizData.forEach((item, idx) => {
+        const options = document.querySelectorAll(`.option[data-question="${idx}"]`);
+        options.forEach(opt => {
+          const ansIdx = parseInt(opt.dataset.answer);
+          opt.classList.remove('correct', 'incorrect');
+          
+          if (ansIdx === item.correct) {
+            opt.classList.add('correct');
+          }
+          
+          if (userAnswers[idx] === ansIdx && ansIdx !== item.correct) {
+            opt.classList.add('incorrect');
+          }
+        });
+        
+        if (userAnswers[idx] === item.correct) correct++;
+      });
+      
+      document.getElementById('quizScore').textContent = 
+        `Puntuació: ${correct}/${quizData.length} (${Math.round(correct/quizData.length*100)}%)`;
+    });
+
+    document.getElementById('resetQuiz').addEventListener('click', () => {
+      loadQuiz();
+      document.getElementById('quizScore').textContent = '';
+    });
+
+    // Study timer
+    document.getElementById('startStudy').addEventListener('click', function() {
+      const minutes = 25;
+      const btn = this;
+      btn.disabled = true;
+      
+      let timeLeft = minutes * 60;
+      const interval = setInterval(() => {
+        const mins = Math.floor(timeLeft / 60);
+        const secs = timeLeft % 60;
+        btn.textContent = `⏱ ${mins}:${secs.toString().padStart(2, '0')}`;
+        
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          btn.textContent = '✅ Sessió completada!';
+          setTimeout(() => {
+            btn.textContent = '⏱ Inicia sessió - 25 min';
+            btn.disabled = false;
+          }, 3000);
+        }
+        timeLeft--;
+      }, 1000);
+    });
+
+    document.getElementById('markDone').addEventListener('click', function() {
+      this.textContent = '✓ Marcat com a vist';
+      this.style.background = '#10b981';
+      this.style.color = 'white';
+      this.style.borderColor = '#10b981';
+      setTimeout(() => {
+        this.textContent = '✓ Marca com a vista';
+        this.style.background = '';
+        this.style.color = '';
+        this.style.borderColor = '';
+      }, 2000);
+    });
+
+    // Initialize
+    displayCard();
+    loadQuiz();
+  
+
+// --- Afegit: Generació de PDF amb nom i cognoms ---
+
+// Afegim el camp i botó amagats inicialment
+const quizSection = document.getElementById('quiz');
+const nameContainer = document.createElement('div');
+nameContainer.style.marginTop = '20px';
+nameContainer.innerHTML = `
+  <div id="pdfSection" style="display:none;margin-top:16px">
+    <input id="studentName" type="text" placeholder="Nom i cognoms"
+      style="padding:8px;border-radius:6px;border:1px solid #ccc;
+      width:60%;max-width:300px;margin-right:10px">
+    <button id="downloadPDF" class="btn-ghost">📄 Descarrega resultats en PDF</button>
+  </div>
+`;
+quizSection.appendChild(nameContainer);
+
+// Mostrar la secció després de corregir respostes
+document.getElementById('checkAnswers').addEventListener('click', () => {
+  document.getElementById('pdfSection').style.display = 'block';
+});
+
+// Generar el PDF amb resultats detallats
+document.getElementById('downloadPDF').addEventListener('click', async () => {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+  const nom = document.getElementById('studentName').value.trim();
+  if (!nom) {
+    alert("Introdueix el teu nom i cognoms abans de descarregar el PDF.");
+    return;
+  }
+
+  let resultat = document.getElementById('quizScore').textContent || "Encara no s'ha corregit el qüestionari.";
+
+  doc.setFontSize(16);
+  doc.text("Resultats del qüestionari - Digitalització", 20, 20);
+  doc.setFontSize(12);
+  doc.text(`Nom i cognoms: ${nom}`, 20, 30);
+  doc.text(`Data: ${new Date().toLocaleString('ca-ES')}`, 20, 38);
+  doc.text(resultat, 20, 46);
+
+  let y = 60;
+  doc.setFontSize(11);
+
+  quizData.forEach((item, idx) => {
+    const correcte = userAnswers[idx] === item.correct;
+    const prefix = correcte ? '✅' : '❌';
+    let line = `${idx + 1}. ${prefix} ${item.q}`;
+    if (y > 270) { doc.addPage(); y = 20; }
+    doc.text(line, 20, y);
+    y += 6;
+    if (!correcte) {
+      const resposta = `   → Resposta correcta: ${item.options[item.correct]}`;
+      doc.text(resposta, 24, y);
+      y += 6;
+    }
+  });
+
+  doc.save(`Resultats_Digitalitzacio_${nom.replace(/\s+/g, '_')}.pdf`);
+});
+
+
+</script>
+</body>
+</html>
